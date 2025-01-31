@@ -1,5 +1,6 @@
 package net.guizhanss.guizhanlib.slimefun.addon;
 
+import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
 import io.github.thebusybiscuit.slimefun4.api.SlimefunAddon;
 import lombok.Getter;
 import lombok.experimental.Accessors;
@@ -39,6 +40,16 @@ public abstract class AbstractAddon extends AbstractJavaPlugin implements Slimef
     @Accessors(makeFinal = true)
     private final String githubBranch;
     private final String autoUpdateKey;
+    private volatile int slimefunTickCount;
+    private Scheduler scheduler;
+
+    public static Scheduler getScheduler() {
+        return getInstance().scheduler;
+    }
+
+    public static int getSlimefunTickCount() {
+        return getInstance().slimefunTickCount;
+    }
 
     /**
      * Addon constructor.
@@ -86,6 +97,11 @@ public abstract class AbstractAddon extends AbstractJavaPlugin implements Slimef
      */
     @Override
     protected final void startPlatformTasks() {
+        scheduler = new Scheduler(this);
+        if (getEnvironment() != Environment.TEST) {
+            scheduler.repeatAsync(Slimefun.getTickerTask().getTickRate(),
+                () -> slimefunTickCount = (slimefunTickCount + 1) % 1_000_000_007);
+        }
         setupAutoUpdate();
     }
 

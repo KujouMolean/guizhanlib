@@ -5,7 +5,7 @@ dependencies {
     api(project(":guizhanlib-libraries", configuration = "shadow"))
     api(project(":guizhanlib-localization", configuration = "shadow"))
     api(project(":guizhanlib-minecraft", configuration = "shadow"))
-    api(project(":guizhanlib-rebar", configuration = "shadow"))
+    api(project(":guizhanlib-slimefun-cn", configuration = "shadow"))
     api(project(":guizhanlib-slimefun", configuration = "shadow"))
     api(project(":guizhanlib-updater", configuration = "shadow"))
 }
@@ -16,7 +16,7 @@ val documentedModules = listOf(
     ":guizhanlib-libraries",
     ":guizhanlib-localization",
     ":guizhanlib-minecraft",
-    ":guizhanlib-rebar",
+    ":guizhanlib-slimefun-cn",
     ":guizhanlib-slimefun",
     ":guizhanlib-updater",
 )

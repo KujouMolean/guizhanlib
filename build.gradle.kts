@@ -14,6 +14,7 @@ group = "net.guizhanss"
 
 allprojects {
     repositories {
+        mavenLocal()
         mavenCentral()
         maven("https://jitpack.io/")
         maven("https://repo.papermc.io/repository/maven-public/")
@@ -28,6 +29,10 @@ subprojects {
     apply(plugin = "signing")
     apply(plugin = "io.freefair.lombok")
     apply(plugin = "com.gradleup.shadow")
+
+    lombok {
+        version.set("1.18.46")
+    }
 
     dependencies {
         fun compileOnlyAndTestImplementation(dependencyNotation: Any) {
