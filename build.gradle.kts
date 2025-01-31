@@ -14,6 +14,7 @@ group = "net.guizhanss"
 
 allprojects {
     repositories {
+        mavenLocal()
         mavenCentral()
         maven("https://jitpack.io/")
         maven("https://hub.spigotmc.org/nexus/content/repositories/snapshots/")
@@ -29,6 +30,10 @@ subprojects {
     apply(plugin = "io.freefair.lombok")
     apply(plugin = "com.gradleup.shadow")
     apply(plugin = "org.sonarqube")
+
+    lombok {
+        version.set("1.18.46")
+    }
 
     dependencies {
         fun compileOnlyAndTestImplementation(dependencyNotation: Any) {

@@ -1,5 +1,6 @@
 package net.guizhanss.guizhanlib.slimefuncn.utils;
 
+import com.molean.folia.adapter.SchedulerContext;
 import com.xzavier0722.mc.plugin.slimefun4.storage.controller.SlimefunBlockData;
 import com.xzavier0722.mc.plugin.slimefun4.storage.util.StorageCacheUtils;
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem;
@@ -132,7 +133,8 @@ public final class NewBlockStorageUtil {
 
     @ParametersAreNonnullByDefault
     public static void executeAfterLoad(SlimefunBlockData data, Runnable runnable, boolean runOnMainThread) {
-        StorageCacheUtils.executeAfterLoad(data, runnable, runOnMainThread);
+        SchedulerContext context = runOnMainThread ? SchedulerContext.of(data.getLocation()) : SchedulerContext.ofAsync();
+        StorageCacheUtils.executeAfterLoad(data, runnable, context);
     }
 
     @ParametersAreNonnullByDefault
